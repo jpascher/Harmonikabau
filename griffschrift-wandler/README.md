@@ -121,6 +121,8 @@ Mit dem Häkchen „Köpfe nach Reihe versetzen“ stehen die Notenköpfe eines 
 
 Beim Drucken lässt sich neben „Drucken“ jetzt auch A4 quer wählen, etwa für Notensammlungen auf dem Tablet, die im Querformat liegen. Die Noten bleiben dabei gleich groß, es passen nur mehr Takte in eine Zeile; die Wahl wird wie der untere Rand gemerkt.
 
+Unter „Melodie eingeben“ gibt es jetzt auch das Greifen: Mit dem Häkchen „⌨ Greifen“ wird die PC-Tastatur zum Griffbrett, und wer das Stück spielen kann, greift es einfach, statt es in Normalnoten einzutippen. Die Ziffernreihe ab 3 ist die 4. Reihe, W bis + die 3., A bis # die 2. und < bis - die 1. Reihe, jeweils vom Kopf her; das Diskantbild zeigt die Tasten auf den Knöpfen. Die Feststelltaste schaltet auf Zug, mehrere Tasten zugleich (oder Knopf für Knopf mit gehaltener Umschalttaste) ergeben einen Griff, die Länge kommt vom Ziffernblock oder aus der Leiste. Die gegriffenen Knöpfe und Balgrichtungen bleiben fest in der Griffschrift stehen, das Programm setzt nur den Bass in derselben Balgrichtung dazu. Die Anregung kam vom Editor GriffShift, der ganz auf diese Art der Eingabe gebaut ist.
+
 Offen sind noch die Notation der übrigen Bass-Zusatzknöpfe (außer Fis und As derzeit Tonname mit Stern), die Notenkopfrichtung bei Doppelgriffen nach Fuchs und die Erkennung von Auftakten in MIDI-Dateien.
 
 ## English
@@ -239,5 +241,7 @@ Besides the suggestion, “Fill grips” now also offers “to 3 voices (fixed)�
 With the box “Offset heads by row” ticked, the note heads of a grip across several rows stand side by side, the way the grip is really played: the lowest row in the grip on the right, all others on the left, the stem in between. A G–C–G grip on G-C-F-B thus reads right–left–right. If everything lies on one row it stays vertical. This is easier to read, especially for weaker eyes, but it is not printing practice and makes the measure a little wider; it is therefore off by default, and the training images for the Griffschrift reader are still produced in the usual layout (suggested and implemented by Helmut Seitz).
 
 Printing can now also be set to A4 landscape next to “Print”, for example for music collections on a tablet that are kept in landscape. The notes keep their size, only more measures fit on a line; the choice is remembered like the bottom margin.
+
+“Enter melody” now also offers gripping: with the box “⌨ Grip” ticked, the computer keyboard becomes the button board, and anyone who can play the tune simply grips it instead of typing it in standard notation. The number row from 3 is row 4, W to + row 3, A to # row 2 and < to - row 1, each from the head end (German keyboard); the treble picture shows the keys on the buttons. Caps Lock switches to pull, several keys at once (or button by button while holding Shift) make one grip, and the length comes from the numeric keypad or the toolbar. The gripped buttons and bellows directions stay fixed in the Griffschrift, and the program only adds the bass in the same bellows direction. The idea came from the GriffShift editor, which is built entirely around this way of entering music.
 
 Still open: the notation of the remaining extra bass buttons (apart from F# and Ab currently the note name with a star), the note-head direction in double stops as described by Fuchs, and detecting pickups (anacruses) in MIDI files.
