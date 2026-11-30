@@ -283,7 +283,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
 <div class="wrap">
   <header>
     <div class="pfoot" style="display:none">https://jpascher.github.io/Harmonikabau/griffschrift-wandler/</div>
-    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v187 · 29.11.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
+    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v188 · 30.11.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
     <p class="lead"><x-de>Normalnoten als MusicXML rein, Griffweise für die Steirische Harmonika raus. Das Programm legt die Stufen fest und wählt Grundbass und Begleiter so, dass der Bass flüssig läuft. Die Balgrichtung kommt vom Bass, die Melodie samt Doppelgriffen wird darauf abgestimmt.</x-de><x-en>Standard notation goes in as MusicXML, fingering for the Styrian accordion (Steirische Harmonika) comes out. The program works out the harmonic degrees and picks bass and chord buttons so the bass side flows smoothly. The bellows direction follows the bass; the melody, double stops included, is fitted to it.</x-en></p>
   </header>
 
@@ -4451,7 +4451,44 @@ applyStaticLang();updatePlayLabels();
   // Zurücksetzen: Sprache, App-Weg und eigene Knopfbelegungen (gw-bass-*, gw-disk-*) bleiben; ohne „off“ schriebe pagehide die alten Werte zurück
   el("setreset").addEventListener("click",()=>{if(!confirm(TX("Alle gemerkten Einstellungen auf die Voreinstellung zurücksetzen? Eigene Knopfbelegungen bleiben gespeichert. Die Seite lädt neu, nicht gespeicherte Änderungen am Stück gehen verloren.","Reset all remembered settings to the defaults? Your own button layouts stay saved. The page reloads; unsaved changes to the tune are lost.")))return;
     off=true;try{["settings","prand","porient","acc","lart","gstyle","fill","fill3","fill4","bname","sound","bal","mollsub","pin","follow","scanok","scanmodel","koepfr","ui"].forEach(k=>localStorage.removeItem("gw-"+k));}catch(e){}location.reload();});})();
-loadDemo(dsel.value);
+const DEMOSTART=Promise.resolve(loadDemo(dsel.value)).catch(()=>{});
+
+// ======== Übergabe aus anderen Programmen (z. B. Notenmappe von Helmut Seitz) ========
+// Weg 1 (empfohlen): das andere Programm öffnet den Wandler mit window.open bzw. in einem iframe. Der Wandler meldet
+//   {typ:"bereit",app:"griffschrift-wandler"} an das öffnende Fenster; darauf schickt es {typ:"datei",name:"Stück.mid",daten:<ArrayBuffer|Blob|Text>}.
+//   Antwort: {typ:"geladen",name} bzw. {typ:"fehler",text}. Auf {typ:"hallo"} meldet der Wandler erneut „bereit“.
+// Weg 2: ?datei=https://…/Stück.mid hinter der Adresse; der fremde Webspace muss dafür Zugriffe von jpascher.github.io erlauben (CORS).
+// Angenommen werden nur Notendateien (MIDI, MusicXML, .mxl, LilyPond) bis 10 MB; die Datei wird wie über „Noten öffnen“ geladen.
+(function(){
+  const OK=/\.(midi?|xml|musicxml|mxl|ly)$/i, MAX=10*1024*1024;
+  const peer=window.opener||(window.parent!==window?window.parent:null);
+  const send=(m,to)=>{try{(to||peer).postMessage(Object.assign({app:"griffschrift-wandler"},m),"*");}catch(e){}};
+  async function take(name,daten){
+    name=String(name||"").replace(/[\\/]/g,"_").slice(0,200);
+    if(!OK.test(name))throw new Error(TX("Nur MIDI-, MusicXML- oder LilyPond-Dateien können übergeben werden.","Only MIDI, MusicXML or LilyPond files can be passed on."));
+    const f=new File([daten],name);
+    if(f.size>MAX)throw new Error(TX("Die übergebene Datei ist zu groß.","The file passed on is too large."));
+    await DEMOSTART;await openFile(f);
+  }
+  window.addEventListener("message",async e=>{
+    const d=e.data;if(!d||typeof d!=="object"||!e.source)return;
+    if(peer&&e.source!==peer)return;
+    if(d.typ==="hallo"){send({typ:"bereit"},e.source);return;}
+    if(d.typ!=="datei")return;
+    const ok=d.daten instanceof ArrayBuffer||ArrayBuffer.isView(d.daten)||d.daten instanceof Blob||typeof d.daten==="string";
+    if(!ok){send({typ:"fehler",text:"daten"},e.source);return;}
+    try{await take(d.name,d.daten);send({typ:"geladen",name:d.name},e.source);}
+    catch(err){showErr(document.getElementById("status"),err.message);send({typ:"fehler",text:err.message},e.source);}
+  });
+  if(peer)send({typ:"bereit"});
+  let url=null;try{url=new URLSearchParams(location.search).get("datei");}catch(e){}
+  if(url)(async()=>{try{
+    const u=new URL(url,location.href);if(u.protocol!=="https:"&&u.hostname!=="localhost")throw new Error("https");
+    const r=await fetch(u.href);if(!r.ok)throw new Error(r.status);
+    const n=decodeURIComponent(u.pathname.split("/").pop()||"");
+    await take(n,await r.blob());
+  }catch(err){showErr(document.getElementById("status"),TX("Die Datei aus dem Link konnte nicht geladen werden","The file from the link could not be loaded")+" ("+(err.message||err)+"). "+TX("Der Webspace muss Zugriffe von jpascher.github.io erlauben (CORS).","The web space must allow access from jpascher.github.io (CORS)."));}})();
+})();
 
 // ======== Oberfläche klassisch / neu ========
 // Die klassische Seite ist die Voreinstellung. Bei „neu“ ordnet uiNeu() die vorhandenen Elemente anhand ihrer IDs in Reiter,
