@@ -13,6 +13,9 @@ if not exist .gitignore (
     echo .gitignore erstellt
 )
 
+:: Zuerst neuesten Stand von GitHub holen (andere Chats pushen hier auch)
+git pull --rebase --autostash origin main
+
 :: Status anzeigen
 git status
 
@@ -27,10 +30,12 @@ for /f "tokens=*" %%a in ('powershell -NoProfile -Command "Get-Date -Format 'yyy
 git diff --cached --quiet
 if %errorlevel%==1 (
     git commit -m "Update vom %TIMESTAMP%"
-    git push origin main
-    echo Änderungen erfolgreich gepusht!
 ) else (
-    echo Keine Änderungen zum Commit
+    echo Keine neuen Änderungen zum Commit
 )
+
+:: Hochladen (auch fruehere, noch nicht hochgeladene Commits); Fehler wird angezeigt
+git push origin main
+if %errorlevel%==0 (echo Stand ist auf GitHub.) else (echo FEHLER beim Hochladen - bitte melden.)
 
 pause
