@@ -278,12 +278,38 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
   html.ui-neu .tabpane.off#tab-griff{position:static;height:auto;overflow:visible;visibility:visible}
   html.ui-neu .tabhost,html.ui-neu .tabpane{display:block}
 }
+/* Show-Ansicht (v189): Blatt als gekippte Metallplatte, Leuchtpunkte und springende Bälle synchron zur Wiedergabe */
+#gwshow{position:fixed;inset:0;z-index:200;background:#05060a;color:#e9e6df;display:flex;flex-direction:column;font-family:var(--f-body,system-ui,sans-serif)}
+#gwshow[hidden]{display:none}
+#gwshow .shstage{position:relative;flex:1;overflow:hidden;perspective:1000px;perspective-origin:50% 20%;background:radial-gradient(120% 90% at 50% 15%,#1a2030 0%,#0b0e15 55%,#05060a 100%)}
+#gwshow .shcam{position:absolute;left:50%;top:60%;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+#gwshow .shsheet{position:relative;padding:34px 30px;border-radius:4px;transform-style:preserve-3d;box-shadow:0 60px 120px #000c,inset 0 1px 0 #ffffff30;
+ background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(170deg,#3a3f48 0%,#262a31 40%,#1b1e24 100%)}
+#gwshow .shsheet canvas{display:block}
+#gwshow .shclip{position:absolute;inset:0;overflow:hidden;border-radius:4px;pointer-events:none}
+#gwshow .shshine{position:absolute;top:0;bottom:0;left:0;width:1200px;background:linear-gradient(100deg,transparent 0%,#ffffff10 38%,#ffffff22 50%,#ffffff10 62%,transparent 100%);will-change:transform}
+#gwshow .shlights{position:absolute;left:30px;top:34px;transform-style:preserve-3d;pointer-events:none}
+#gwshow .shl{position:absolute;border-radius:50%;opacity:0;transform:translateZ(3px);background:radial-gradient(closest-side,#fff 0 14%,var(--c) 34%,transparent 100%);transition:opacity .5s,transform .5s}
+#gwshow .shl.on{opacity:1;transform:translateZ(3px) scale(2.6);background:radial-gradient(closest-side,#fff 0 9%,var(--c) 22%,color-mix(in srgb,var(--c) 45%,transparent) 48%,transparent 100%);transition:opacity .04s,transform .08s}
+#gwshow .shl.done{opacity:.8;transform:translateZ(3px) scale(1.1)}
+#gwshow .shball{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;opacity:0;will-change:transform;background:radial-gradient(circle,#fff 0 14%,var(--c) 30%,color-mix(in srgb,var(--c) 40%,transparent) 50%,transparent 72%)}
+#gwshow .shshad{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;opacity:0;will-change:transform;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%)}
+#gwshow .shvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,#05060ae6 100%)}
+#gwshow .shtitle{position:absolute;left:max(4vw,14px);top:14px;font:600 clamp(20px,3vw,32px)/1.1 var(--f-display,Georgia,serif);color:#e9e6df;text-shadow:0 2px 12px #000;pointer-events:none}
+#gwshow .shbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px max(4vw,14px);background:#0b0e15;border-top:1px solid #1c212b}
+#gwshow .shbar button,#gwshow .shbar select{font:600 15px var(--f-body,system-ui,sans-serif);min-height:42px;padding:0 18px;border-radius:21px;border:1px solid #3a4150;background:#151a23;color:#e9e6df;cursor:pointer}
+#gwshow .shbar select{padding:0 12px;border-radius:8px}
+#gwshow .shbar .shplay{background:#ffc861;color:#1a1405;border-color:#ffc861}
+#gwshow .shbar .shclose{margin-inline-start:auto}
+#gwshow .shbar button:focus-visible,#gwshow .shbar select:focus-visible{outline:2px solid #7fd4ff;outline-offset:2px}
+#gwshow .shbusy{position:absolute;inset:0;display:grid;place-items:center;color:#9aa1ad;pointer-events:none}
+@media print{#gwshow{display:none!important}}
 </style>
 
 <div class="wrap">
   <header>
     <div class="pfoot" style="display:none">https://jpascher.github.io/Harmonikabau/griffschrift-wandler/</div>
-    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v188 · 30.11.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
+    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v189 · 1.12.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
     <p class="lead"><x-de>Normalnoten als MusicXML rein, Griffweise für die Steirische Harmonika raus. Das Programm legt die Stufen fest und wählt Grundbass und Begleiter so, dass der Bass flüssig läuft. Die Balgrichtung kommt vom Bass, die Melodie samt Doppelgriffen wird darauf abgestimmt.</x-de><x-en>Standard notation goes in as MusicXML, fingering for the Styrian accordion (Steirische Harmonika) comes out. The program works out the harmonic degrees and picks bass and chord buttons so the bass side flows smoothly. The bellows direction follows the bass; the melody, double stops included, is fitted to it.</x-en></p>
   </header>
 
@@ -332,6 +358,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
         <select id="sound"><option value="rec">Aufnahme (Harmonika)</option><option value="syn">Synthetisch</option></select>
       </div>
       <button id="play" type="button">▶ Abspielen</button>
+      <button id="showbtn" type="button" class="ghost2" title="Show-Ansicht: Blatt in 3D mit Leuchtpunkten · show view: sheet in 3D with lights"><x-de>✨ Show</x-de><x-en>✨ Show</x-en></button>
       <button id="print" type="button" class="ghost2"><x-de>Drucken</x-de><x-en>Print</x-en></button><select id="prand" title="Unterer Rand beim Drucken / als PDF speichern · bottom margin when printing / saving as PDF"><option value="10" data-de="Rand unten 10 mm" data-en="Bottom margin 10 mm">Rand unten 10 mm</option><option value="16" data-de="Rand unten 16 mm" data-en="Bottom margin 16 mm" selected>Rand unten 16 mm</option><option value="25" data-de="Rand unten 25 mm" data-en="Bottom margin 25 mm">Rand unten 25 mm</option><option value="35" data-de="Rand unten 35 mm" data-en="Bottom margin 35 mm">Rand unten 35 mm</option></select><select id="porient" title="Papierformat beim Drucken / als PDF speichern · paper orientation when printing / saving as PDF"><option value="p" data-de="A4 hoch" data-en="A4 portrait" selected>A4 hoch</option><option value="l" data-de="A4 quer" data-en="A4 landscape">A4 quer</option></select>
       <button id="helpbtn" type="button" class="ghost2"><x-de>Hilfe</x-de><x-en>Help</x-en></button>
       <button id="pcbtn" type="button" class="ghost2"><x-de>Für den PC ⤓</x-de><x-en>For your PC ⤓</x-en></button>
@@ -891,6 +918,8 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
   </section>
 </div>
 
+<div id="gwshow" hidden role="dialog" aria-modal="true" aria-label="Show"><div class="shstage"><div class="shcam"><div class="shsheet"><div class="shclip"><div class="shshine"></div></div><div class="shlights"></div></div></div><div class="shvig"></div><div class="shtitle"></div><div class="shbusy"><x-de>Blatt wird vorbereitet …</x-de><x-en>Preparing the sheet …</x-en></div></div>
+<div class="shbar"><button id="shplay" type="button" class="shplay">▶ Abspielen</button><label><x-de>Bälle</x-de><x-en>Balls</x-en> <select id="shballs"><option value="both" data-de="Diskant und Bass" data-en="treble and bass">Diskant und Bass</option><option value="mel" data-de="nur Diskant" data-en="treble only">nur Diskant</option><option value="none" data-de="keine" data-en="none">keine</option></select></label><label><x-de>Effekte</x-de><x-en>Effects</x-en> <select id="shfx"><option value="full" data-de="voll" data-en="full">voll</option><option value="simple" data-de="einfach (langsame Geräte)" data-en="simple (slow devices)">einfach (langsame Geräte)</option></select></label><button id="shclose" type="button" class="shclose"><x-de>✕ Schließen</x-de><x-en>✕ Close</x-en></button></div></div>
 <script>
 "use strict";
 // ======== Sprache / language
@@ -918,7 +947,7 @@ function applyStaticLang(){uiLang();setTimeout(syncDemoSel,0);
   og("og-fuchs","Volkstänze, Satz Franz Fuchs (volksmusik.cc)","Austrian folk dances, arr. Franz Fuchs (volksmusik.cc)");og("og-own","Eigene Beispiele","Own examples");og("og-ddia","Diatonische ohne Gleichton (Tabulatur)","Diatonic without Gleichton (tablature)");og("og-d3","Steirische 3-reihig, Strasser (harmonika.com)","Styrian 3-row, Strasser (harmonika.com)");og("og-b3","Steirische 3-reihig, Strasser (harmonika.com)","Styrian 3-row, Strasser (harmonika.com)");og("og-bdia","Diatonische ohne Gleichton","Diatonic without Gleichton");og("og-philipp","Stücke von Philipp Ramoner (urheberrechtlich geschützt)","Pieces by Philipp Ramoner (protected by copyright)");og("og-hyper","Akkordsuche (hyperbox.org)","Chord finder (hyperbox.org)");og("og-djam","Jamnik (Belegungsplan)","Jamnik (layout chart)");og("og-bjam","Jamnik (Belegungsplan)","Jamnik (layout chart)");og("og-strasser","Strasser (harmonika.com)","Strasser (harmonika.com)");og("og-schab","Dieter Schaborak (Original)","Dieter Schaborak (original)");og("og-dhyper","Akkordsuche (hyperbox.org)","Chord finder (hyperbox.org)");og("og-dstrasser","Strasser (harmonika.com)","Strasser (harmonika.com)");
   const ts=document.getElementById("transp");if(ts)[...ts.options].forEach(o=>{if(o.value==="auto")o.textContent=TX("Automatisch (beste Lage)","Automatic (best key)");else{const t=+o.value;o.textContent=t===0?"Original":(t>0?"+":"")+t+TX(" Halbtöne"," semitones");}});
   const ps=document.getElementById("part");if(ps)[...ps.options].forEach(o=>{if(o.dataset.auto)o.textContent=TX("Stimme ","Part ")+o.dataset.auto;if(o.dataset.midi)o.textContent=TX("Melodie (aus MIDI)","Melody (from MIDI)");});
-  document.querySelectorAll("#crkey option,#cropts option,#cr2kind option,#auch option,#crstyle option,#aukind option,#auts option,#augrid option,#ausens option,#scankind option,#scanstyle option,#scanmodel option,#scanconf option,#prand option,#porient option,#ed2kind option").forEach(o=>{if(o.dataset.de)o.textContent=TX(o.dataset.de,o.dataset.en);});
+  document.querySelectorAll("#crkey option,#cropts option,#cr2kind option,#auch option,#crstyle option,#aukind option,#auts option,#augrid option,#ausens option,#scankind option,#scanstyle option,#scanmodel option,#scanconf option,#prand option,#porient option,#ed2kind option,#shballs option,#shfx option").forEach(o=>{if(o.dataset.de)o.textContent=TX(o.dataset.de,o.dataset.en);});
   const so=document.getElementById("sound");if(so){so.options[0].textContent=TX("Aufnahme (Harmonika)","Recording (accordion)");so.options[1].textContent=TX("Synthetisch","Synthetic");}
   document.getElementById("selfrom").placeholder=TX("von","from");document.getElementById("selto").placeholder=TX("bis","to");
   document.getElementById("helpclose").setAttribute("aria-label",TX("Hilfe schließen","Close help"));
@@ -2724,10 +2753,11 @@ function chordTone(pc,third,t0,dur,vol,dest){const a=ac();dest=dest||MASTER||new
     reed(a,f,t0,dur,vol*w,Math.min(5000,f*6),dest,"sawtooth",0.01,0.08);});}
 function beep(m,d){try{const a=ac();if(!MASTER)newMaster();tone(m,a.currentTime+0.02,d,0.08);}catch(e){}}
 let timers=[],playing=false,SCHED=null;
+let SHOWPLAN=null;function SHOWPLAN_GET(){return SHOWPLAN;}   // Zeitplan der laufenden Wiedergabe für die Show-Ansicht
 function stop(){
   timers.forEach(clearTimeout);timers=[];if(SCHED){clearInterval(SCHED);SCHED=null;}
   if(playing&&MASTER){try{MASTER.gain.setValueAtTime(0,AC.currentTime);MASTER.disconnect();}catch(e){}MASTER=null;}
-  playing=false;updatePlayLabels();markCur(null,null);
+  playing=false;SHOWPLAN=null;updatePlayLabels();markCur(null,null);
 }
 function whenSound(fn){if(SOUND!=="rec"||SMP_OK.every(k=>SMP[k]))return fn();
   Promise.race([smpPreload(),new Promise(r=>setTimeout(r,4000))]).then(fn);}
@@ -2778,6 +2808,7 @@ function startPlay(fromMi,fromOn){if(EDIT){stop();flashMsg(TX("Beim Bearbeiten w
   if(!evs.length)return;
   let off=0;if(fromMi!=null){for(const mi of seq){if(mi===fromMi){if(fromOn)off+=lWarp(P.measures[mi],fromOn)*q;break;}off+=lLen(P.measures[mi])*q;}if(off>=mt-1e-9)off=0;}
   let start=a.currentTime+0.15-off,i=0;while(i<evs.length&&evs[i].t<off-1e-9)i++;
+  SHOWPLAN={a,evs,mt,loop,start};
   const tick=()=>{
     const horizon=a.currentTime+0.35;
     for(;;){
@@ -4538,7 +4569,7 @@ function uiNeu(){const $=id=>document.getElementById(id),X=(de,en)=>`<x-de>${de}
    <div class="tabpane off" id="tab-disk"><section class="panel"><div class="controls"><i data-s="stimm"></i><i data-s="disk"></i><i data-s="dmode"></i></div></section><i data-p="kbd"></i></div>
    <div class="tabpane off" id="tab-bass"><section class="panel"><div class="controls"><div class="field"><label for="stimm2">${X("Stimmung","Tuning")}</label><select id="stimm2"></select></div><i data-s="bass"></i><i data-s="bmoll"></i><i data-s="bname"></i></div></section><i data-p="bkbd"></i></div>
   </div>
-  <div class="panel" id="playbar" role="toolbar" aria-label="Abspielen"><i data-r="play"></i><label class="pf">Tempo <i data-r="tempo"></i></label><button id="pmorebtn" type="button" class="ghost2" aria-expanded="false">${X("Mehr","More")}</button><button id="pgoto" type="button" class="ghost2" hidden>${X("Zur aktuellen Stelle","Back to current spot")}</button><span class="pf pmore">${X("Takt","Measures")} <i data-r="selfrom"></i><span>–</span><i data-r="selto"></i></span><span class="pmore"><i data-r="selclear"></i></span><span class="pmore pchk"><i data-s="loop"></i></span><span class="pmore pchk"><i data-s="follow"></i></span><label class="pf pmore">${X("Klang","Sound")} <i data-r="sound"></i></label><span class="pf pmore"><i data-q=".balrow"></i></span></div>
+  <div class="panel" id="playbar" role="toolbar" aria-label="Abspielen"><i data-r="play"></i><i data-r="showbtn"></i><label class="pf">Tempo <i data-r="tempo"></i></label><button id="pmorebtn" type="button" class="ghost2" aria-expanded="false">${X("Mehr","More")}</button><button id="pgoto" type="button" class="ghost2" hidden>${X("Zur aktuellen Stelle","Back to current spot")}</button><span class="pf pmore">${X("Takt","Measures")} <i data-r="selfrom"></i><span>–</span><i data-r="selto"></i></span><span class="pmore"><i data-r="selclear"></i></span><span class="pmore pchk"><i data-s="loop"></i></span><span class="pmore pchk"><i data-s="follow"></i></span><label class="pf pmore">${X("Klang","Sound")} <i data-r="sound"></i></label><span class="pf pmore"><i data-q=".balrow"></i></span></div>
   <dialog id="setdlg" class="help" aria-labelledby="setttl"><div class="helphead"><h2 id="setttl">${X("Einstellungen","Settings")}</h2><button id="setclose" type="button" class="ghost2">${X("Schließen ✕","Close ✕")}</button></div><div class="helpbody setbody"><button id="instbtn" type="button" class="ghost2">${X("Programm installieren","Install the program")}</button><i data-r="setreset"></i></div></dialog>`;
   header.after(host);
   // Platzhalter füllen: data-s = Feld samt Beschriftung, data-r = das Element selbst, data-p = das ganze Panel, data-q = Selektor
@@ -4627,4 +4658,138 @@ function uiWire(){const $=id=>document.getElementById(id),st=$("stimm"),st2=$("s
 if(UI==="neu"){let ok=false;try{ok=uiNeu();}catch(e){console.error("Neue Oberfläche:",e);}
   if(!ok){UI="klassisch";document.documentElement.classList.remove("ui-neu");}else document.documentElement.classList.add("ui-fertig");}
 uiLang();
+// ======== Show-Ansicht (v189): das angezeigte Blatt als gekippte Metallplatte; je Stimme springt eine Lichtkugel auf einer
+// Parabel von Note zu Note und landet im Moment des Anschlags. Die Zeit kommt aus der laufenden Wiedergabe (SHOWPLAN in startPlay),
+// darum bleibt alles synchron, auch bei Übungsauswahl, Schleife und Tempo. Das Relief wird beim Öffnen einmal in ein Bild gerechnet.
+(function(){
+  const $=id=>document.getElementById(id);
+  const host=$("gwshow"),stage=host.querySelector(".shstage"),cam=host.querySelector(".shcam"),sheet=host.querySelector(".shsheet"),
+    lightsEl=host.querySelector(".shlights"),shine=host.querySelector(".shshine"),busy=host.querySelector(".shbusy"),ttl=host.querySelector(".shtitle"),
+    bPlay=$("shplay"),selBalls=$("shballs"),selFx=$("shfx");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const K=1.7;   // Vergrößerung des Blatts in der Szene
+  let open=false,raf=0,lights={},balls=[],evs=null,planRef=null,cx=0,cy=0,canvas=null;
+  try{const s=JSON.parse(localStorage.getItem("gw-show")||"{}");if(s.balls)selBalls.value=s.balls;if(s.fx)selFx.value=s.fx;}catch(e){}
+  const save=()=>{try{localStorage.setItem("gw-show",JSON.stringify({balls:selBalls.value,fx:selFx.value}));}catch(e){}};
+  const lum=c=>{const m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);
+    if(v.length>3&&v[3]===0)return -1;return (0.2126*v[0]+0.7152*v[1]+0.0722*v[2])/255;};
+  // ---- Relief: SVGs des Blatts mit fester Farbe (Schatten, Kanten, Metall) als Bild zeichnen
+  function svgVariant(svg,W,H){
+    const cl=svg.cloneNode(true),src=[svg,...svg.querySelectorAll("*")],dst=[cl,...cl.querySelectorAll("*")];
+    const bgL=lum(getComputedStyle(document.body).backgroundColor);
+    const paint=c=>{const l=lum(c);if(l===null||l<0)return "none";if(bgL!==null&&bgL>=0&&Math.abs(l-bgL)<0.12)return "none";return "PAINT";};
+    src.forEach((o,i)=>{const d=dst[i];if(!d||!d.setAttribute)return;const cs=getComputedStyle(o);
+      if(cs.display==="none"||cs.visibility==="hidden"){d.setAttribute("display","none");return;}
+      const tag=o.tagName.toLowerCase();if(tag==="svg"&&i===0){d.setAttribute("style","color:PAINT");return;}
+      let st=`fill:${paint(cs.fill)};stroke:${cs.stroke==="none"?"none":paint(cs.stroke)};stroke-width:${cs.strokeWidth};color:PAINT`;
+      if(cs.strokeDasharray&&cs.strokeDasharray!=="none")st+=`;stroke-dasharray:${cs.strokeDasharray}`;
+      if(cs.strokeLinecap)st+=`;stroke-linecap:${cs.strokeLinecap}`;
+      if(+cs.opacity<1)st+=`;opacity:${cs.opacity}`;
+      if(tag==="text"||tag==="tspan")st+=`;font-size:${cs.fontSize};font-weight:${cs.fontWeight};font-style:${cs.fontStyle};font-family:Georgia,'Times New Roman',serif`;
+      d.setAttribute("style",st);});
+    cl.setAttribute("width",W);cl.setAttribute("height",H);cl.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    return new XMLSerializer().serializeToString(cl);
+  }
+  const GRAD='<defs><linearGradient id="gwmt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="90" y2="50" spreadMethod="reflect"><stop offset="0" stop-color="#030405"/><stop offset=".5" stop-color="#16191e"/><stop offset=".78" stop-color="#5d6573"/><stop offset=".9" stop-color="#e9eef6"/><stop offset="1" stop-color="#a7afbd"/></linearGradient></defs>';
+  const loadImg=t=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(new Blob([t],{type:"image/svg+xml"}));});
+  async function bake(parts,Wt,Ht,simple){
+    const R=Math.max(0.5,Math.min(simple?1:2,(window.devicePixelRatio||1)*(simple?1:1.5),14000/(Ht*K),Math.sqrt(60e6/(Wt*Ht*K*K))));
+    const cv=document.createElement("canvas");cv.width=Math.round(Wt*K*R);cv.height=Math.round(Ht*K*R);cv.style.width=Wt*K+"px";cv.style.height=Ht*K+"px";
+    const g=cv.getContext("2d");g.scale(K*R,K*R);
+    for(const p of parts){
+      const t=p.txt,metal=t.replace(/PAINT/g,"url(#gwmt)").replace(/(<svg[^>]*>)/,"$1"+GRAD);
+      const [sh,side,top]=await Promise.all([loadImg(t.replace(/PAINT/g,"#000")),loadImg(t.replace(/PAINT/g,"#06070a")),loadImg(metal)]);
+      g.save();g.filter="blur(1.2px)";g.globalAlpha=.75;g.drawImage(sh,p.x+.9,p.y+1.5,p.w,p.h);g.restore();
+      for(let k=3;k>=1;k--)g.drawImage(side,p.x+k*.22,p.y+k*.3,p.w,p.h);
+      g.drawImage(top,p.x,p.y,p.w,p.h);
+    }
+    return cv;
+  }
+  // ---- Zeitplan aus der Wiedergabe in Sprünge je Stimme umsetzen
+  function hueOf(p){return Math.round(48-(p-64)*6);}
+  function build(){
+    const gr=$("griff"),gb=gr.getBoundingClientRect(),svgs=[...gr.querySelectorAll("svg")].filter(s=>s.getBoundingClientRect().width>0);
+    let Wt=0,Ht=0;const parts=svgs.map(s=>{const r=s.getBoundingClientRect();const x=r.left-gb.left+gr.scrollLeft,y=r.top-gb.top;Wt=Math.max(Wt,x+r.width);Ht=Math.max(Ht,y+r.height);
+      return {s,x,y,w:r.width,h:r.height};});
+    const pos=el=>{if(!el)return null;const hit=el.querySelector&&el.querySelector("rect")||el;const r=(el.tagName.toLowerCase()==="g"?el:hit).getBoundingClientRect();
+      return {x:(r.left+r.width/2-gb.left+gr.scrollLeft)*K,y:(r.top+r.height/2-gb.top)*K,w:Math.max(16,Math.min(r.width*K,46)),h:Math.max(16,Math.min(r.height*K,46))};};
+    return {parts,Wt,Ht,pos,gr};
+  }
+  function makeLights(plan,B){
+    lightsEl.textContent="";lights={};balls=[];
+    const ev2=[];
+    for(const ev of plan.evs){let key,el,col,voice;
+      if(ev.kind==="N"){const e=ev.me||ev.e;if(!e||!e._uid)continue;key="n"+e._uid;el=B.gr.querySelector(`[data-uid="${e._uid}"]`);
+        const ps=ev.e&&ev.e._r&&ev.e._r.pitches||[];const top=ps.length?Math.max(...ps):72;col=`hsl(${hueOf(top)} 100% 66%)`;voice=0;}
+      else{key="b"+ev.si+"|"+ev.b;el=B.gr.querySelector(`[data-si="${ev.si}"][data-b="${ev.b}"]`);col=ev.kind==="G"?"hsl(200 95% 68%)":"hsl(172 80% 60%)";voice=1;}
+      if(!lights[key]){const p=B.pos(el);if(!p)continue;const i=document.createElement("i");i.className="shl";
+        i.style.cssText=`left:${p.x-p.w/2}px;top:${p.y-p.h/2}px;width:${p.w}px;height:${p.h}px;--c:${col}`;lightsEl.appendChild(i);lights[key]={el:i,p,col,cls:"shl"};}
+      ev2.push({t:ev.t,dq:ev.dq,key,voice});}
+    evs=ev2;
+    const nb=selBalls.value==="mel"?1:selBalls.value==="none"?0:2;
+    for(let v=0;v<nb;v++){const hops=[];for(const e of ev2){if(e.voice!==v)continue;if(!hops.length||Math.abs(hops[hops.length-1].t-e.t)>1e-6)hops.push(e);}
+      if(!hops.length)continue;const ball=document.createElement("b");ball.className="shball";const sh=document.createElement("s");sh.className="shshad";
+      const trail=(selFx.value==="simple"||reduce)?[]:[1,2,3,4].map(()=>{const t=document.createElement("b");t.className="shball";lightsEl.appendChild(t);return t;});
+      lightsEl.append(sh,ball);balls.push({hops,ball,sh,trail,v});}
+  }
+  function ballPos(b,t){const h=b.hops,L=lights;
+    if(t<h[0].t){const s=Math.max(0,1-(h[0].t-t)/0.6),p=L[h[0].key].p;return {x:p.x,y:p.y,z:220*(1-s*s),k:h[0].key,vis:s>0};}
+    let lo=0,hi=h.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(h[m].t<=t)lo=m;else hi=m-1;}
+    const a=h[lo];if(lo===h.length-1){const p=L[a.key].p;return {x:p.x,y:p.y,z:0,k:a.key,vis:true};}
+    const b2=h[lo+1],pa=L[a.key].p,pb=L[b2.key].p,s=(t-a.t)/(b2.t-a.t),dist=Math.hypot(pb.x-pa.x,pb.y-pa.y),H=Math.min(200,24+dist*.4+(b2.t-a.t)*40);
+    return {x:pa.x+(pb.x-pa.x)*s,y:pa.y+(pb.y-pa.y)*s,z:H*4*s*(1-s),k:s<.5?a.key:b2.key,vis:true};}
+  function nowT(){const P=window.SHOWPLAN_GET&&SHOWPLAN_GET();if(!P||!playing)return null;const a=P.a,lat=(a.outputLatency||0)+(a.baseLatency||0);
+    let t=a.currentTime-lat-P.start;if(P.loop&&P.mt>0&&t>=P.mt)t%=P.mt;return t;}
+  const tilt=reduce?48:62;
+  function setCam(x,y){cam.style.transform=`translateZ(-240px) rotateX(${tilt}deg) rotateZ(-7deg) translate(${-x-30}px,${-y-34}px)`;
+    if(selFx.value!=="simple")shine.style.transform=`translate3d(${(x*0.55-600).toFixed(0)}px,0,0.5px)`;}
+  function frame(){if(!open)return;raf=requestAnimationFrame(frame);
+    const P=window.SHOWPLAN_GET&&SHOWPLAN_GET();
+    if(P&&P!==planRef){planRef=P;makeLights(P,build());}
+    bPlay.textContent=playing?TX("■ Stopp","■ Stop"):TX("▶ Abspielen","▶ Play");
+    const t=evs?nowT():null;
+    // Leuchtpunkte
+    const st={};if(t!==null)for(const e of evs){if(e.t>t+1e-6)break;st[e.key]=e;}
+    for(const k in lights){const L=lights[k],e=st[k];let c="shl";if(e){c=(t-e.t)<Math.max(e.dq*.85,.12)?"shl on":"shl done";}
+      if(c!==L.cls){L.el.className=c;L.cls=c;}}
+    // Bälle
+    let fx=null,fy=null;
+    for(const b of balls){const Pp=t!==null?ballPos(b,t):null;
+      if(!Pp||!Pp.vis){b.ball.style.opacity=0;b.sh.style.opacity=0;b.trail.forEach(e=>e.style.opacity=0);continue;}
+      const col=lights[Pp.k].col;b.ball.style.setProperty("--c",col);b.sh.style.setProperty("--c",col);b.ball.style.opacity=1;b.sh.style.opacity=Math.max(.15,1-Pp.z/200);
+      b.ball.style.transform=`translate3d(${Pp.x}px,${Pp.y}px,${Pp.z+8}px) rotateZ(7deg) rotateX(${-tilt}deg)`;
+      b.sh.style.transform=`translate3d(${Pp.x}px,${Pp.y}px,1px) scale(${1+Pp.z/120})`;
+      b.trail.forEach((e,j)=>{const Q=ballPos(b,t-(j+1)*0.028);if(!Q.vis||Q.z<2){e.style.opacity=0;return;}
+        e.style.setProperty("--c",lights[Q.k].col);e.style.opacity=(.45-j*.09).toFixed(2);
+        e.style.transform=`translate3d(${Q.x}px,${Q.y}px,${Q.z+8}px) rotateZ(7deg) rotateX(${-tilt}deg) scale(${1-j*.13})`;});
+      if(b.v===0||fx===null){fx=Pp.x;fy=Pp.y;}}
+    if(fx===null&&t!==null){for(const k in st){if(lights[k]&&st[k].voice===0){fx=lights[k].p.x;fy=lights[k].p.y;}}}
+    if(fx!==null){const k=reduce?1:.06;cx+=(fx-cx)*k;cy+=(fy-cy)*k;}
+    setCam(cx,cy);
+  }
+  async function openShow(){
+    if(typeof R==="undefined"||!R){flashMsg(TX("Erst ein Stück laden.","Load a piece first."));return;}
+    const gr=$("griff");if(!gr||gr.hidden||!gr.querySelector("svg [data-uid]")){flashMsg(TX("Die Show-Ansicht gibt es für Griffschrift, Normalnoten und Tabulatur – bitte unter „Ansicht“ umstellen.","The show view works with fingering chart, standard notation and tablature – please switch under “View”."));return;}
+    host.hidden=false;open=true;document.body.style.overflow="hidden";busy.style.display='grid';
+    ttl.textContent=(typeof PTITLE!=="undefined"&&PTITLE)||($("titlein")&&$("titlein").value)||"";
+    const B=build();const simple=selFx.value==="simple";
+    host.classList.toggle("simple",simple);shine.parentNode.hidden=simple;
+    try{const parts=B.parts.map(p=>({x:p.x,y:p.y,w:p.w,h:p.h,txt:svgVariant(p.s,p.w,p.h)}));
+      const cv=await bake(parts,B.Wt,B.Ht,simple);if(canvas)canvas.remove();canvas=cv;sheet.insertBefore(cv,sheet.firstChild);}
+    catch(e){flashMsg(TX("Das Notenbild konnte nicht vorbereitet werden.","The music image could not be prepared."));}
+    busy.style.display='none';lightsEl.style.width=B.Wt*K+"px";lightsEl.style.height=B.Ht*K+"px";
+    planRef=null;evs=null;lightsEl.textContent="";lights={};balls=[];
+    // Ausgangslage: Anfang des Stücks
+    const first=B.gr.querySelector("svg [data-uid]"),p0=B.pos(first)||{x:0,y:0};cx=p0.x;cy=p0.y;setCam(cx,cy);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);bPlay.focus();
+  }
+  function closeShow(){open=false;cancelAnimationFrame(raf);host.hidden=true;document.body.style.overflow="";if(playing)stop();$("showbtn").focus();}
+  $("showbtn").addEventListener("click",openShow);
+  $("shclose").addEventListener("click",closeShow);
+  bPlay.addEventListener("click",()=>{if(playing){stop();return;}whenSound(()=>startPlay(null));});
+  selBalls.addEventListener("change",()=>{save();planRef=null;});
+  selFx.addEventListener("change",()=>{save();if(open)openShow();});
+  document.addEventListener("keydown",e=>{if(!open)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeShow();}
+    else if(e.key===" "&&e.target.tagName!=="SELECT"&&e.target.tagName!=="BUTTON"){e.preventDefault();e.stopPropagation();bPlay.click();}},true);
+})();
 </script>
