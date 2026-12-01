@@ -309,7 +309,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
 <div class="wrap">
   <header>
     <div class="pfoot" style="display:none">https://jpascher.github.io/Harmonikabau/griffschrift-wandler/</div>
-    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v189 · 1.12.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
+    <div class="titlerow"><h1>Griffschrift-Wandler</h1><span id="wver" class="wver" title="Programmstand / version">v190 · 1.12.2026</span><div class="hbtns"><button id="uibtn" type="button" class="ghost2"></button><button id="lang" type="button" class="ghost2" lang="en">English</button><button id="helpbtn2" type="button" class="ghost2"><x-de>? Hilfe</x-de><x-en>? Help</x-en></button></div></div>
     <p class="lead"><x-de>Normalnoten als MusicXML rein, Griffweise für die Steirische Harmonika raus. Das Programm legt die Stufen fest und wählt Grundbass und Begleiter so, dass der Bass flüssig läuft. Die Balgrichtung kommt vom Bass, die Melodie samt Doppelgriffen wird darauf abgestimmt.</x-de><x-en>Standard notation goes in as MusicXML, fingering for the Styrian accordion (Steirische Harmonika) comes out. The program works out the harmonic degrees and picks bass and chord buttons so the bass side flows smoothly. The bellows direction follows the bass; the melody, double stops included, is fitted to it.</x-en></p>
   </header>
 
@@ -4668,7 +4668,7 @@ uiLang();
     bPlay=$("shplay"),selBalls=$("shballs"),selFx=$("shfx");
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const K=1.7;   // Vergrößerung des Blatts in der Szene
-  let open=false,raf=0,lights={},balls=[],evs=null,planRef=null,cx=0,cy=0,canvas=null;
+  let open=false,raf=0,lights={},balls=[],evs=null,jumps=[],planRef=null,cx=0,cy=0,canvas=null;
   try{const s=JSON.parse(localStorage.getItem("gw-show")||"{}");if(s.balls)selBalls.value=s.balls;if(s.fx)selFx.value=s.fx;}catch(e){}
   const save=()=>{try{localStorage.setItem("gw-show",JSON.stringify({balls:selBalls.value,fx:selFx.value}));}catch(e){}};
   const lum=c=>{const m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);
@@ -4711,23 +4711,32 @@ uiLang();
     const gr=$("griff"),gb=gr.getBoundingClientRect(),svgs=[...gr.querySelectorAll("svg")].filter(s=>s.getBoundingClientRect().width>0);
     let Wt=0,Ht=0;const parts=svgs.map(s=>{const r=s.getBoundingClientRect();const x=r.left-gb.left+gr.scrollLeft,y=r.top-gb.top;Wt=Math.max(Wt,x+r.width);Ht=Math.max(Ht,y+r.height);
       return {s,x,y,w:r.width,h:r.height};});
-    const pos=el=>{if(!el)return null;const hit=el.querySelector&&el.querySelector("rect")||el;const r=(el.tagName.toLowerCase()==="g"?el:hit).getBoundingClientRect();
-      return {x:(r.left+r.width/2-gb.left+gr.scrollLeft)*K,y:(r.top+r.height/2-gb.top)*K,w:Math.max(16,Math.min(r.width*K,46)),h:Math.max(16,Math.min(r.height*K,46))};};
+    const pos=(el,small)=>{if(!el)return null;const r=el.getBoundingClientRect();const sv=el.closest("svg"),pi=svgs.indexOf(sv);
+      const x=(r.left+r.width/2-gb.left+gr.scrollLeft)*K,y=(r.top+r.height/2-gb.top)*K;
+      return {x,y,w:small?20:Math.max(16,Math.min(r.width*K,46)),h:small?20:Math.max(16,Math.min(r.height*K,46)),ord:pi*1e6+x};};
     return {parts,Wt,Ht,pos,gr};
   }
   function makeLights(plan,B){
     lightsEl.textContent="";lights={};balls=[];
     const ev2=[];
     for(const ev of plan.evs){let key,el,col,voice;
-      if(ev.kind==="N"){const e=ev.me||ev.e;if(!e||!e._uid)continue;key="n"+e._uid;el=B.gr.querySelector(`[data-uid="${e._uid}"]`);
-        const ps=ev.e&&ev.e._r&&ev.e._r.pitches||[];const top=ps.length?Math.max(...ps):72;col=`hsl(${hueOf(top)} 100% 66%)`;voice=0;}
+      if(ev.kind==="N"){const e=ev.me||ev.e;if(!e||!e._uid)continue;const g=B.gr.querySelector(`[data-uid="${e._uid}"]`);if(!g)continue;
+        // ein Leuchtpunkt je Notenkopf, so viele wie Töne klingen; der Ball landet auf dem obersten
+        const hs=[...g.querySelectorAll(".hh")].map(h=>({h,m:+h.dataset.m})).sort((a,b)=>b.m-a.m);
+        if(!hs.length){key="n"+e._uid;el=g;col="hsl(40 100% 66%)";voice=0;}
+        else{hs.forEach((x,k)=>{const kk="n"+e._uid+"|"+x.m;if(!lights[kk]){const p=B.pos(x.h,true);if(!p)return;const i=document.createElement("i");i.className="shl";const c=`hsl(${hueOf(x.m)} 100% ${k?60:66}%)`;
+            i.style.cssText=`left:${p.x-p.w/2}px;top:${p.y-p.h/2}px;width:${p.w}px;height:${p.h}px;--c:${c}`;lightsEl.appendChild(i);lights[kk]={el:i,p,col:c,cls:"shl"};}
+          if(lights[kk])ev2.push({t:ev.t,dq:ev.dq,key:kk,voice:0,hop:k===0});});
+          continue;}}
       else{key="b"+ev.si+"|"+ev.b;el=B.gr.querySelector(`[data-si="${ev.si}"][data-b="${ev.b}"]`);col=ev.kind==="G"?"hsl(200 95% 68%)":"hsl(172 80% 60%)";voice=1;}
       if(!lights[key]){const p=B.pos(el);if(!p)continue;const i=document.createElement("i");i.className="shl";
         i.style.cssText=`left:${p.x-p.w/2}px;top:${p.y-p.h/2}px;width:${p.w}px;height:${p.h}px;--c:${col}`;lightsEl.appendChild(i);lights[key]={el:i,p,col,cls:"shl"};}
-      ev2.push({t:ev.t,dq:ev.dq,key,voice});}
+      ev2.push({t:ev.t,dq:ev.dq,key,voice,hop:true});}
     evs=ev2;
+    // Wiederholungen: springt die Melodie im Blatt zurück, gehen die Punkte des vorigen Durchgangs aus
+    jumps=[];let prev=-1;for(const e of ev2){if(e.voice!==0||!e.hop)continue;const o=lights[e.key].p.ord;if(prev>=0&&o<prev-60)jumps.push(e.t);prev=o;}
     const nb=selBalls.value==="mel"?1:selBalls.value==="none"?0:2;
-    for(let v=0;v<nb;v++){const hops=[];for(const e of ev2){if(e.voice!==v)continue;if(!hops.length||Math.abs(hops[hops.length-1].t-e.t)>1e-6)hops.push(e);}
+    for(let v=0;v<nb;v++){const hops=[];for(const e of ev2){if(e.voice!==v||!e.hop)continue;if(!hops.length||Math.abs(hops[hops.length-1].t-e.t)>1e-6)hops.push(e);}
       if(!hops.length)continue;const ball=document.createElement("b");ball.className="shball";const sh=document.createElement("s");sh.className="shshad";
       const trail=(selFx.value==="simple"||reduce)?[]:[1,2,3,4].map(()=>{const t=document.createElement("b");t.className="shball";lightsEl.appendChild(t);return t;});
       lightsEl.append(sh,ball);balls.push({hops,ball,sh,trail,v});}
@@ -4750,7 +4759,8 @@ uiLang();
     const t=evs?nowT():null;
     // Leuchtpunkte
     const st={};if(t!==null)for(const e of evs){if(e.t>t+1e-6)break;st[e.key]=e;}
-    for(const k in lights){const L=lights[k],e=st[k];let c="shl";if(e){c=(t-e.t)<Math.max(e.dq*.85,.12)?"shl on":"shl done";}
+    let j0=-1e9;if(t!==null)for(const j of jumps){if(j<=t+1e-6)j0=j;else break;}
+    for(const k in lights){const L=lights[k],e=st[k];let c="shl";if(e){c=(t-e.t)<Math.max(e.dq*.85,.12)?"shl on":(e.t>=j0-1e-6?"shl done":"shl");}
       if(c!==L.cls){L.el.className=c;L.cls=c;}}
     // Bälle
     let fx=null,fy=null;
