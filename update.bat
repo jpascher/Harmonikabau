@@ -15,6 +15,11 @@ if not exist .gitignore (
 
 :: Zuerst neuesten Stand von GitHub holen (andere Chats pushen hier auch)
 git pull --rebase --autostash origin main
+if errorlevel 1 (
+    echo FEHLER beim Holen des neuesten Stands - nichts hochgeladen, bitte melden.
+    pause
+    exit /b 1
+)
 
 :: Status anzeigen
 git status

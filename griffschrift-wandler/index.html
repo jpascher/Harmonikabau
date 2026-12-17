@@ -421,7 +421,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
       <button id="crgen" type="button" class="ghost2"><x-de>🎲 Melodie generieren</x-de><x-en>🎲 Generate tune</x-en></button>
       <button id="reset" type="button" class="ghost2"><x-de>Änderungen zurücksetzen</x-de><x-en>Undo all changes</x-en></button>
       <button id="edsave" type="button" class="ghost2"><x-de>Bearbeitung speichern ⤓</x-de><x-en>Save edits ⤓</x-en></button>
-      <button id="xmlsave" type="button" class="ghost2"><x-de>Noten speichern (MusicXML) ⤓</x-de><x-en>Save music (MusicXML) ⤓</x-en></button>
+      <button id="xmlsave" type="button" class="ghost2"><x-de>Noten speichern (MusicXML) ⤓</x-de><x-en>Save music (MusicXML) ⤓</x-en></button><button id="gsxmlsave" type="button" class="ghost2"><x-de>Griffschrift speichern (MusicXML) ⤓</x-de><x-en>Save Griffschrift (MusicXML) ⤓</x-en></button>
       <label class="filebtn ghostfile" for="edfile" tabindex="0" id="edload"><x-de>Bearbeitung laden …</x-de><x-en>Load edits …</x-en></label>
       <input id="edfile" type="file" accept=".json,.griff" hidden>
       <button id="setreset" type="button" class="ghost2"><x-de>Einstellungen zurücksetzen</x-de><x-en>Reset settings</x-en></button>
@@ -567,7 +567,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
 
   <button id="fplay" type="button" class="fplay">▶ Abspielen</button>
   <button id="fsave" type="button" class="fsave"><x-de>Speichern ⤓</x-de><x-en>Save ⤓</x-en></button>
-  <div id="fsavemenu" hidden><button id="fsxml" type="button" class="ghost2"><x-de>Noten (MusicXML)</x-de><x-en>Music (MusicXML)</x-en></button><button id="fsjson" type="button" class="ghost2"><x-de>Bearbeitung (mit allen Änderungen)</x-de><x-en>Edits (with all changes)</x-en></button><small id="fsnote"></small></div>
+  <div id="fsavemenu" hidden><button id="fsxml" type="button" class="ghost2"><x-de>Noten (MusicXML)</x-de><x-en>Music (MusicXML)</x-en></button><button id="fsgsxml" type="button" class="ghost2"><x-de>Griffschrift (MusicXML)</x-de><x-en>Griffschrift (MusicXML)</x-en></button><button id="fsjson" type="button" class="ghost2"><x-de>Bearbeitung (mit allen Änderungen)</x-de><x-en>Edits (with all changes)</x-en></button><small id="fsnote"></small></div>
 <dialog id="mobdlg" class="help" aria-labelledby="mobttl">
   <div class="helphead">
     <h2 id="mobttl"><x-de>Programm aufs Handy holen</x-de><x-en>Get the program onto your phone</x-en></h2>
@@ -732,6 +732,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
       <p><b>Takte je Zeile:</b> automatisch nach Platz oder fest 2 bis 8. Einzelne Umbrüche setzt du im Bearbeiten-Modus über den Taktstrich.</p>
       <p><b>Drucken</b> gibt nur die Griffschrift aus, schwarz auf weiß, auf A4. Neben „Drucken“ wählst du <b>A4 hoch</b> oder <b>A4 quer</b> (wird gemerkt); quer bleiben die Noten gleich groß, es passen aber mehr Takte in eine Zeile, praktisch fürs Tablet. Im Druckdialog des Browsers kannst du auch „Als PDF speichern“ wählen. In der Claude-Vorschau ist Drucken gesperrt; dort die Seite unter jpascher.github.io/Harmonikabau/griffschrift-wandler/ öffnen. Oben auf dem Ausdruck steht groß der Titel des Stücks; im Feld „Titel (für den Ausdruck)“ lässt er sich ändern oder neu eingeben, und er wird mit der Bearbeitung gespeichert.</p>
       <p><b>Abspielen ab einer Stelle:</b> Ein Doppelklick auf eine Note spielt ab dieser Note. Läuft die Wiedergabe schon, genügt ein einfacher Klick auf eine Note, dann springt sie dorthin, wie bei einem Audio-Spieler. Ist eine Übungsauswahl gesetzt, beginnt ein Klick in der Auswahl an der angeklickten Note.</p>
+      <p><b>Griffschrift als MusicXML:</b> „Noten speichern (MusicXML) ⤓“ speichert die Normalnoten. „Griffschrift speichern (MusicXML) ⤓“ (auch im Menü „Speichern ⤓“ rechts unten) speichert dagegen die Griffschrift, so wie sie am Bildschirm steht, zum Weiterbearbeiten in MuseScore, Finale, Sibelius oder PriMus: Die Notenköpfe stehen auf den Plätzen der Griffschrift (1. und 2. Reihe als normale Köpfe, 3. und 4. Reihe als Kreuze), die Bassbuchstaben stehen als Text unter den Noten, und eine Linie darunter markiert Druck. Weil die Köpfe auf den Griffplätzen stehen und nicht auf der klingenden Tonhöhe, klingt die Wiedergabe im Notenprogramm falsch; zum Anhören bleibt man im Wandler. Manche Programme setzen einen Violinschlüssel, den man in der Griffschrift ausblendet.</p>
     </section>
     <section id="h-grenzen"><h3>Grenzen und Tipps</h3>
       <ul>
@@ -876,6 +877,7 @@ html.ui-neu .tipbox{position:fixed;z-index:60;max-width:300px;padding:7px 10px;b
       <p><b>Measures per line:</b> automatic to fit the space, or a fixed 2 to 8. Single line breaks are set in edit mode via the bar line.</p>
       <p><b>Print</b> outputs only the Griffschrift, black on white, on A4. Next to “Print” you choose <b>A4 portrait</b> or <b>A4 landscape</b> (remembered); in landscape the notes keep their size but more measures fit on a line, handy for tablets. In the browser's print dialog you can also choose “Save as PDF”. Printing is blocked in the Claude preview; open the page at jpascher.github.io/Harmonikabau/griffschrift-wandler/ instead. The title of the tune is printed in large type at the top; you can change it or type a new one in the field “Title (for printing)”, and it is saved with your edits.</p>
       <p><b>Playing from a given point:</b> double-click a note to play from that note. While playback is running, a single click on a note is enough: playback jumps there, like in an audio player. If a practice selection is set, a click inside the selection starts at the clicked note.</p>
+      <p><b>Griffschrift as MusicXML:</b> “Save music (MusicXML) ⤓” saves the standard notation. “Save Griffschrift (MusicXML) ⤓” (also in the “Save ⤓” menu at the bottom right) instead saves the Griffschrift as it appears on screen, for further editing in MuseScore, Finale, Sibelius or PriMus: the note heads sit on the Griffschrift positions (rows 1 and 2 as normal heads, rows 3 and 4 as crosses), the bass letters are text below the notes, and a line underneath marks push. Because the heads sit on the button positions and not at sounding pitch, playback in the notation program sounds wrong; to listen, stay in the converter. Some programs add a treble clef, which is hidden in Griffschrift.</p>
     </section>
     <section id="e-grenzen"><h3>Limits and tips</h3>
       <ul>
@@ -2768,7 +2770,7 @@ document.getElementById("titlein").addEventListener("input",ev=>{PTITLE=ev.targe
 (function(){const b=document.getElementById("fsave"),mn=document.getElementById("fsavemenu"),close=()=>{mn.hidden=true;};
   b.addEventListener("click",e=>{e.stopPropagation();const cr=CREATE&&CR&&CR.on;document.getElementById("fsjson").hidden=cr;
     document.getElementById("fsnote").textContent=cr?TX("Im Eingabemodus: das ganze Stück in der gewählten Form","In entry mode: the whole tune in the chosen form"):"";mn.hidden=!mn.hidden;b.blur();});
-  document.getElementById("fsxml").addEventListener("click",()=>{close();if(CREATE&&CR&&CR.on)crSaveXML();else document.getElementById("xmlsave").click();});
+  document.getElementById("fsxml").addEventListener("click",()=>{close();if(CREATE&&CR&&CR.on)crSaveXML();else document.getElementById("xmlsave").click();});document.getElementById("fsgsxml").addEventListener("click",()=>{close();document.getElementById("gsxmlsave").click();});
   document.getElementById("fsjson").addEventListener("click",()=>{close();saveEdits();});
   document.addEventListener("click",e=>{if(!mn.hidden&&!mn.contains(e.target)&&e.target!==b)close();});})();
 (function(){const so=document.getElementById("sound");so.value=SOUND;so.addEventListener("change",()=>{SOUND=so.value;try{localStorage.setItem("gw-sound",SOUND);}catch(e){}if(SOUND==="rec")smpPreload();});
@@ -4414,6 +4416,62 @@ async function loadEdits(f){const st=document.getElementById("status");
   }catch(e){showErr(st,e.message);}}
 document.getElementById("edsave").addEventListener("click",saveEdits);
 // Noten des geladenen Stücks als MusicXML (bei selbst erstellten Stücken das ganze Stück samt Zwei, Trio und 2. Stimme; Griff-Änderungen stehen in „Bearbeitung speichern“)
+// ======== Griffschrift als MusicXML: Notenköpfe stehen auf den Plätzen der Griffschrift (nicht auf der klingenden Tonhöhe), 3. und 4. Reihe als Kreuz,
+// Bassbuchstaben als Text unter den Noten, Druck als Linie darunter (MusicXML-„bracket“). Zum Weiterbearbeiten in MuseScore, Finale, PriMus usw.
+function griffXML(){if(!P||!R)return null;
+  const DIV=24,esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const TYP=[[4,"whole",0],[3,"half",1],[2,"half",0],[1.5,"quarter",1],[1,"quarter",0],[0.75,"eighth",1],[0.5,"eighth",0],[0.375,"16th",1],[0.25,"16th",0],[0.125,"32nd",0]];
+  const pieces=d=>{const out=[];let r=d;while(r>1e-6){const t=TYP.find(x=>x[0]<=r+1e-6);if(!t){out.push([r,null,0]);break;}out.push(t);r-=t[0];}return out;};
+  const B4=4*7+6,STEPS="CDEFGAB";   // Mittellinie = h' (B4); Platz p = Halbstufen der Linien/Zwischenräume darüber oder darunter
+  const pitchAt=p=>{const i=B4+p;return `<pitch><step>${STEPS[((i%7)+7)%7]}</step><octave>${Math.floor(i/7)}</octave></pitch>`;};
+  const headsOf=e=>{const r=e.type==="note"?e._r:((e.src&&e.src._r)||{}),g=r&&r.g;if(!g)return [];
+    const hs=g.btns.map(q=>({p:posOf(q.b),row:q.b.row}));if(FILLFIX)extShown(r).forEach(q=>hs.push({p:posOf(q.b),row:q.b.row}));return hs.sort((a,b)=>a.p-b.p);};
+  const m0=P.measures[0]||{},tsN=m0.tsN||4,tsD=m0.tsD||4;
+  const sub=`${INST.disk&&INST.disk.rows===3?TX("Griffschrift 3-Reiher","Griffschrift, 3-row"):TX("Griffschrift 4-Reiher","Griffschrift, 4-row")} ${stName()}, ${optText("disk",INST.disk)}, ${optText("bass",INST.bass)}`;
+  const title=showTitle()||TITLE||TX("Griffschrift","Griffschrift");
+  const out=[];let prevTs=null,lastNotes=null;
+  DISPLAY.forEach((d,di)=>{const m=P.measures[d.mi];if(!m)return;const x=[];
+    const ts=`${m.tsN||tsN}/${m.tsD||tsD}`;
+    if(di===0||ts!==prevTs){x.push(`<attributes>${di===0?`<divisions>${DIV}</divisions><key><fifths>0</fifths></key>`:""}<time><beats>${m.tsN||tsN}</beats><beat-type>${m.tsD||tsD}</beat-type></time>${di===0?"<clef><sign>none</sign></clef>":""}</attributes>`);prevTs=ts;}
+    if(d.repStart||(d.volta&&(di===0||DISPLAY[di-1].volta!==d.volta)))x.push(`<barline location="left">${d.repStart?'<bar-style>heavy-light</bar-style>':""}${d.volta&&(di===0||DISPLAY[di-1].volta!==d.volta)?`<ending number="${d.volta}" type="start"/>`:""}${d.repStart?'<repeat direction="forward"/>':""}</barline>`);
+    if(m.words&&m.words.length)x.push(`<direction placement="above"><direction-type><words font-weight="bold">${esc(m.words.join(" "))}</words></direction-type></direction>`);
+    m.ev.forEach(e=>{
+      if(e.type==="rest"){pieces(e.dur).forEach(pc=>{x.push(`<note><rest/><duration>${Math.round(pc[0]*DIV)}</duration><voice>1</voice>${pc[1]?`<type>${pc[1]}</type>${pc[2]?"<dot/>":""}`:""}</note>`);});lastNotes=null;return;}
+      const hs=headsOf(e);
+      if(!hs.length){x.push(`<note><rest/><duration>${Math.round(e.dur*DIV)}</duration><voice>1</voice></note>`);lastNotes=null;return;}
+      const isTie=e.type==="tie";
+      if(isTie&&lastNotes)lastNotes.forEach(n=>n.start=true);
+      let mine=null;
+      pieces(e.dur).forEach((pc,j)=>{const grp=hs.map((h,k)=>({h,k,stop:isTie||j>0,start:false,pc}));if(mine)mine.forEach(n=>n.start=true);mine=grp;grp.forEach(n=>x.push(n));});
+      lastNotes=mine;});
+    // Bassbuchstaben und Drucklinie: nach den Noten zurück an den Taktanfang und mit <forward> an die richtige Stelle (ohne <offset>, das nicht jedes Programm liest)
+    const marks=[];R.segs.forEach(s=>{if(s.mi!==d.mi||!s.pick)return;
+      if(s.pick.dir==="D"){marks.push({t:s.a,o:2,br:"start"});marks.push({t:s.b,o:0,br:"stop"});}
+      segSlots(s).forEach(q=>marks.push({t:s.a+q.t,o:1,txt:slotName(q)}));});
+    marks.sort((a,b)=>a.t-b.t||a.o-b.o);
+    const mlen=m.ev.reduce((t,e)=>Math.max(t,e.on+e.dur),0);
+    if(marks.length&&mlen>0){x.push(`<backup><duration>${Math.round(mlen*DIV)}</duration></backup>`);let pos=0;
+      marks.forEach(k=>{const dt=Math.round((Math.min(k.t,mlen)-pos)*DIV);if(dt>0){x.push(`<forward><duration>${dt}</duration><voice>2</voice></forward>`);pos+=dt/DIV;}
+        if(k.br)x.push(`<direction placement="below"><direction-type><bracket type="${k.br}" number="1" line-end="none"${k.br==="start"?' line-type="solid"':""}/></direction-type></direction>`);
+        else x.push(`<direction placement="below"><direction-type><words>${esc(k.txt)}</words></direction-type></direction>`);});}
+    const lastD=di===DISPLAY.length-1;
+    const voltaEnd=d.volta&&(lastD||DISPLAY[di+1].volta!==d.volta);
+    if(d.repEnd||voltaEnd||lastD)x.push(`<barline location="right"><bar-style>${d.repEnd||lastD?"light-heavy":"regular"}</bar-style>${voltaEnd?`<ending number="${d.volta}" type="${d.repEnd?"stop":"discontinue"}"/>`:""}${d.repEnd?'<repeat direction="backward"/>':""}</barline>`);
+    const full=(m.tsN||tsN)*4/(m.tsD||tsD);
+    out.push({no:m.no,implicit:di===0&&m.len<full-1e-6,x});});
+  // Notenobjekte erst jetzt schreiben (Haltebögen werden beim nächsten Ereignis nachgetragen)
+  const ser=n=>{const {h,k,pc}=n,cross=h.row>=3;
+    return `<note>${k?"<chord/>":""}${pitchAt(h.p)}<duration>${Math.round(pc[0]*DIV)}</duration>${n.stop?'<tie type="stop"/>':""}${n.start?'<tie type="start"/>':""}<voice>1</voice>${pc[1]?`<type>${pc[1]}</type>${pc[2]?"<dot/>":""}`:""}<stem>${h.p<0?"up":"down"}</stem>${cross?`<notehead>${pc[0]>=2-1e-6?"circle-x":"x"}</notehead>`:""}${n.stop||n.start?`<notations>${n.stop?'<tied type="stop"/>':""}${n.start?'<tied type="start"/>':""}</notations>`:""}</note>`;};
+  const body=out.map((m,i)=>`<measure number="${esc(m.no||i+1)}"${m.implicit?' implicit="yes"':""}>${m.x.map(z=>typeof z==="string"?z:ser(z)).join("")}</measure>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="3.1"><work><work-title>${esc(title)}</work-title></work><identification><encoding><software>Griffschrift-Wandler</software></encoding><miscellaneous><miscellaneous-field name="hinweis">${esc(TX("Griffschrift: Notenköpfe auf den Griffplätzen, nicht auf der klingenden Tonhöhe","Griffschrift: note heads on the button positions, not at sounding pitch"))}</miscellaneous-field></miscellaneous></identification>
+<credit page="1"><credit-type>subtitle</credit-type><credit-words>${esc(sub+(CREDIT?" · "+creditText():""))}</credit-words></credit>
+<part-list><score-part id="P1"><part-name>${esc(TX("Steirische Harmonika (Griffschrift)","Styrian accordion (Griffschrift)"))}</part-name></score-part></part-list><part id="P1">
+${body}
+</part></score-partwise>`;}
+document.getElementById("gsxmlsave").addEventListener("click",()=>{if(!P||!R){alert(TX("Zuerst ein Stück laden.","Load a tune first."));return;}
+  const nm=(showTitle()||TITLE||"Stueck").replace(/[\/:*?"<>|]+/g,"").trim().replace(/\s+/g,"_")||"Stueck";saveBlob(nm+"_Griffschrift.musicxml",new Blob([griffXML()],{type:"application/vnd.recordare.musicxml+xml"}));});
 document.getElementById("xmlsave").addEventListener("click",()=>{if(!P||!LASTXML){alert(TX("Zuerst ein Stück laden.","Load a tune first."));return;}
   const nm=(TITLE||"Stueck").replace(/[\\/:*?"<>|]+/g,"").trim().replace(/\s+/g,"_")||"Stueck";saveBlob(nm+".musicxml",new Blob([LASTXML],{type:"application/vnd.recordare.musicxml+xml"}));});
 document.getElementById("edfile").addEventListener("change",e=>{if(e.target.files[0])loadEdits(e.target.files[0]);e.target.value="";});
@@ -4578,7 +4636,7 @@ function uiNeu(){const $=id=>document.getElementById(id),X=(de,en)=>`<x-de>${de}
   // Was übrig bleibt, wandert in einen unsichtbaren Rest (IDs bleiben erreichbar); feste Leisten und Fenster kommen zur Steuerung
   const rest=document.createElement("div");rest.id="uirest";rest.hidden=true;wrap.appendChild(rest);
   [...ctl.children].filter(c=>c.id&&!c.classList.contains("controls")).forEach(c=>$("griffctl").appendChild(c));
-  ["helpbtn","pcbtn","mobbtn","edsave","xmlsave","fplay"].forEach(id=>{const e=$(id);if(e){e.hidden=true;rest.appendChild(e);}});
+  ["helpbtn","pcbtn","mobbtn","edsave","xmlsave","gsxmlsave","fplay"].forEach(id=>{const e=$(id);if(e){e.hidden=true;rest.appendChild(e);}});
   // Neue Bedienelemente, die Pascher später in die klassische Steuerung setzt, bleiben sichtbar: Abschnitt „Weitere Einstellungen“
   const left=[...ctl.querySelectorAll(".controls select,.controls input:not([type=hidden]),.controls button,.controls label.filebtn")].filter(e=>!e.hidden&&!e.closest("[hidden]"));
   if(left.length){const more=document.createElement("section");more.className="panel";more.innerHTML=`<h2>${X("Weitere Einstellungen","More settings")}</h2><div class="controls"></div>`;
